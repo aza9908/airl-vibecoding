@@ -186,7 +186,9 @@ Firebase Authentication: по почте и паролю, через Google ил
 
 ### CLI `airl-firebase` — Firebase без ручной возни
 
-В навыке лежит готовый CLI: `scripts/airl-firebase.mjs` (путь от папки этого навыка).
+В навыке лежит готовый CLI: `${CLAUDE_SKILL_DIR}/scripts/airl-firebase.mjs`. До `setup`
+запускай его оттуда: `node "${CLAUDE_SKILL_DIR}/scripts/airl-firebase.mjs" doctor`. `setup`
+копирует его в проект, и дальше он запускается как `node scripts/airl-firebase.mjs <команда>` или `npm run fb -- <команда>`.
 Он делает за человека самое трудное: вход в Google, подключение проекта, включение
 входа по логину, правила базы, тестовые данные и пользователей. **Не заставляй человека
 кликать по консоли Firebase и не пиши эти шаги руками — запускай CLI.** Команды запускаешь

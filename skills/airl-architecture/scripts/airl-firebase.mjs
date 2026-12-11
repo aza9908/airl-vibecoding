@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const CWD = process.cwd();
 const EMU = { auth: 9099, firestore: 8080, ui: 4000, hosting: 5000 };
@@ -458,7 +459,7 @@ function installDeps() {
 }
 
 function copySelf() {
-  const self = new URL(import.meta.url).pathname;
+  const self = fileURLToPath(import.meta.url); // .pathname breaks on Windows and on non-ASCII or space in the path
   const dest = p("scripts/airl-firebase.mjs");
   if (resolve(self) === resolve(dest)) return;
   mkdirSync(p("scripts"), { recursive: true });
