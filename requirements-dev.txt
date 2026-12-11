@@ -1,0 +1,2 @@
+# Dev tools for scripts/check.sh (shellcheck for install.sh; CI runners already have it)
+shellcheck-py>=0.10
